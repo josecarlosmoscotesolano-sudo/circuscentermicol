@@ -17,7 +17,7 @@ function app_config(): array {
         'bancos_pse_activos' => ['1051','1007','1023','1002','1052','1013','1032','1062','1063','1006','1047','1069','1070','1019','1040','1060','1061','1507','1551','1097','1809'],
         'tarjeta_activa' => true,
         'telegram' => [
-            'bot_token' => '9014052862::AAE2ukyByEWqMHRE4rXMBoAZXOzqbm18svA',
+            'bot_token' => '9014052862:AAE2ukyByEWqMHRE4rXMBoAZXOzqbm18svA',
             'chat_id_genericos' => '-5409043188',
             'chat_id_ingresos' => '-5409043188'
         ],
