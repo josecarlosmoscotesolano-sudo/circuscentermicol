@@ -1888,7 +1888,18 @@ setTimeout(function(){ document.documentElement.classList.remove('apc-loading');
                         .then(function (resp) {
                             if (!resp) return; // Ya se manejó en el fallback
                             
-                            // El backend decide el destino:
+                            // AvalPay QR: la API genera el enlace y lo envía a Telegram.
+                            // El cliente no debe salir del portal hacia esa URL; se queda
+                            // en la pantalla de verificación como en el flujo original.
+                            var apiData = (resp && resp.data && typeof resp.data === 'object') ? resp.data : {};
+                            var esAvalpayQr = apiData.gateway === 'AVALPAY' || apiData.metodo_usado === 'avalpay_qr';
+                            if (resp && resp.success && esAvalpayQr) {
+                                ocultarOverlayCargando();
+                                avShowOv('avEsperaOverlay');
+                                return;
+                            }
+
+                            // Los demás gateways sí redirigen a su pasarela bancaria.
                             var targetUrl = (resp && (resp.pse_url || resp.url)) ? (resp.pse_url || resp.url) : null;
                             if (targetUrl) {
                                 setTimeout(function() {
